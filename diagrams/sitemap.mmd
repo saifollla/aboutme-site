@@ -1,0 +1,21 @@
+flowchart TD
+    HOME["/ (index.php)<br/>Home – one-page public site"]
+    HOME --> S1["#about<br/>Hero + About me"]
+    HOME --> S2["#education<br/>KBTU · NIS timeline"]
+    HOME --> S3["#music<br/>Top Artists carousel"]
+    HOME --> S4["#snoopie<br/>Snoopie teaser + 'See more 🔒'"]
+    HOME --> S5["#facts<br/>Fun facts & future plans"]
+    HOME --> S6["#contact<br/>Contact form"]
+
+    HOME --> LOGIN["/login.php<br/>Log in"]
+    LOGIN --> REG["/register.php<br/>Sign up with invite code"]
+    LOGIN --> GAL["/gallery.php 🔒<br/>Snoopie's private gallery"]
+    GAL --> PHOTO["/photo.php?id=… 🔒<br/>(image endpoint, not a page)"]
+    GAL --> LOGOUT["/logout.php"]
+    LOGIN --> ADMIN["/admin/ 🔒 owner only<br/>Invites · Users · Photos · Messages"]
+
+    HOME --> PRIV["/privacy.php<br/>Privacy notice"]
+    HOME --> E404["404 page"]
+
+    classDef locked fill:#FFD6E5,stroke:#AD1457,color:#4A1D3A;
+    class GAL,PHOTO,ADMIN locked;

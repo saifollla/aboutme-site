@@ -1,0 +1,113 @@
+# ======================================================================
+#  Test + deploy to InfinityFree (https://aizere.gt.tc)
+#
+#  On every push to "main" that changes the website:
+#    1. test   — PHP lint, JS syntax, language-key check, 74 end-to-end tests
+#    2. deploy — ONLY if the tests pass: upload changed files over FTPS
+#
+#  Needs two repository secrets (GitHub → Settings → Secrets and variables → Actions):
+#    FTP_USERNAME  — your InfinityFree account username, e.g. if0_12345678
+#    FTP_PASSWORD  — your InfinityFree hosting account password
+#
+#  Never uploaded by this workflow (upload them once by hand in the File Manager):
+#    config.php (secrets, not in Git) and setup.php (one-time setup).
+# ======================================================================
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+concurrency:
+  group: deploy-infinityfree
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: 🧪 Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_sqlite, gd, mbstring
+
+      - name: Install ImageMagick (makes a test photo)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+
+      - name: PHP syntax check
+        run: |
+          find site/htdocs -name '*.php' -print0 | xargs -0 -n1 php -l | grep -v 'No syntax errors' || true
+          ! find site/htdocs -name '*.php' -print0 | xargs -0 -n1 php -l | grep -q 'Errors parsing'
+
+      - name: JavaScript syntax check
+        run: for f in site/htdocs/assets/js/main.js site/htdocs/assets/js/modules/*.js; do node --check "$f"; done
+
+      - name: Same keys in kk / ru / en
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          k = {l: set(json.load(open(f'site/htdocs/lang/{l}.json'))) for l in ('kk', 'ru', 'en')}
+          if not (k['kk'] == k['ru'] == k['en']):
+              print('Missing in kk:', k['en'] - k['kk']); print('Missing in ru:', k['en'] - k['ru'])
+              sys.exit(1)
+          print('lang keys match')
+          PY
+
+      - name: End-to-end tests (74 checks, local PHP server + SQLite)
+        run: |
+          mkdir -p "$RUNNER_TEMP/private"
+          cat > site/htdocs/config.php <<PHP
+          <?php
+          return [
+            'env' => 'development', 'force_https' => false,
+            'db' => ['dsn' => 'sqlite:$RUNNER_TEMP/dev.sqlite', 'user' => null, 'pass' => null],
+            'owner_name' => ['kk' => 'Айзере', 'ru' => 'Айзере', 'en' => 'Aizere'],
+            'studies_start' => '2024-09-01', 'graduation_date' => '2028-06-30',
+            'private_storage' => '$RUNNER_TEMP/private',
+            'ip_salt' => 'ci-salt', 'setup_token' => 'test-token-123', 'print_fun_facts' => false,
+          ];
+          PHP
+          php -S 127.0.0.1:8080 -t site/htdocs > "$RUNNER_TEMP/server.log" 2>&1 &
+          sleep 2
+          TEST_DB="$RUNNER_TEMP/dev.sqlite" TEST_PRIVATE="$RUNNER_TEMP/private" python3 site/tests/test_site.py
+          rm site/htdocs/config.php
+
+      - name: Show PHP server log if tests failed
+        if: failure()
+        run: cat "$RUNNER_TEMP/server.log" || true
+
+  deploy:
+    name: 🚀 Deploy to InfinityFree
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload changed files (FTPS)
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ftpupload.net
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./site/htdocs/
+          server-dir: htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            config.php
+            config.local.php
+            setup.php
+            private_storage/*.webp
+            private_storage/*.jpg
+            **/.DS_Store

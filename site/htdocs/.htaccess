@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------
+#  Apache rules (InfinityFree). See README.md → Security.
+# ---------------------------------------------------------------
+Options -Indexes
+DirectoryIndex index.php
+ErrorDocument 404 /404.php
+
+# Private folders and files are invisible from the web (R-01, NFR-05).
+# They answer "404 Not Found" so nobody can even tell they exist.
+RedirectMatch 404 ^/(includes|partials|lang|private_storage)(/.*)?$
+RedirectMatch 404 ^/config(\.example)?\.php$
+RedirectMatch 404 /\.(?!well-known)
+RedirectMatch 404 \.(sql|md|log|bak|json|lock)$
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+</IfModule>
+
+# Long cache for CSS and images (pages link them with ?v=<file time>, so edits show up at once).
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+# JavaScript modules are imported without ?v=, so the browser must re-check them each visit
+# (a quick "304 Not Modified" when nothing changed). This avoids old modules after an update.
+<IfModule mod_headers.c>
+  <FilesMatch "\.js$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml
+</IfModule>
+
+# HTTPS is enforced in PHP (config.php → force_https) for every page.
+# Optional extra: after SSL works on your domain, you may uncomment these lines
+# so that CSS/JS/images are also redirected to HTTPS.
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteCond %{HTTP:X-Forwarded-Proto} !https
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

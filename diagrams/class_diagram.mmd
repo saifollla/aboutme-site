@@ -1,0 +1,184 @@
+%% Class / component diagram of the PHP back end and the browser front end.
+%% Editable Mermaid source. Stereotypes show which layer each class belongs to.
+classDiagram
+    direction LR
+
+    namespace Pages {
+        class IndexPage {
+            <<page>>
+            +render()
+        }
+        class LoginPage {
+            <<page>>
+            +showForm()
+            +handlePost()
+        }
+        class RegisterPage {
+            <<page>>
+            +handlePost()
+        }
+        class GalleryPage {
+            <<page>>
+            +render()
+        }
+        class PhotoEndpoint {
+            <<endpoint>>
+            +stream(id)
+        }
+        class ContactHandler {
+            <<endpoint>>
+            +handlePost()
+        }
+        class AdminPage {
+            <<page>>
+            +invites()
+            +users()
+            +photos()
+            +messages()
+        }
+    }
+
+    namespace Core {
+        class I18n {
+            -string lang
+            -array dict
+            +SUPPORTED = kk, ru, en
+            +resolveLang() string
+            +t(key) string
+            +urlFor(lang) string
+        }
+        class Auth {
+            +login(username, password) bool
+            +logout() void
+            +register(inviteCode, username, password) bool
+            +requireLogin() User
+            +requireOwner() User
+            +currentUser() User
+        }
+        class Csrf {
+            +token() string
+            +verify(token) bool
+        }
+        class RateLimiter {
+            +isBlocked(key, ip, max, minutes) bool
+            +recordFailure(key, ip) void
+            +clear(key, ip) void
+        }
+        class Db {
+            -PDO pdo
+            +query(sql, params) array
+            +exec(sql, params) int
+        }
+    }
+
+    namespace Repositories {
+        class UserRepository {
+            +findByUsername(u) User
+            +create(u, hash) int
+            +setActive(id, bool)
+        }
+        class InviteRepository {
+            +create(createdBy, expiresAt) string
+            +consume(code) bool
+            +revoke(id)
+        }
+        class PhotoRepository {
+            +all() Photo[]
+            +find(id) Photo
+            +save(file, captions)
+            +delete(id)
+        }
+        class MessageRepository {
+            +save(Message)
+            +all() Message[]
+            +delete(id)
+            +purgeOlderThan(days)
+        }
+    }
+
+    namespace Model {
+        class User {
+            +int id
+            +string username
+            +string passwordHash
+            +string role
+            +bool isActive
+            +datetime lastLogin
+        }
+        class Invite {
+            +int id
+            +string codeHash
+            +datetime expiresAt
+            +int usedBy
+        }
+        class Photo {
+            +int id
+            +string storedName
+            +map caption
+            +map alt
+            +int sortOrder
+        }
+        class Message {
+            +int id
+            +string nickname
+            +string body
+            +string replyContact
+            +datetime createdAt
+        }
+    }
+
+    namespace FrontEnd {
+        class NavMenu {
+            <<js>>
+            +toggle()
+            +highlightCurrentSection()
+        }
+        class ArtistCarousel {
+            <<js>>
+            +next()
+            +prev()
+            +onSwipe()
+            +loadEmbed(artist)
+        }
+        class Lightbox {
+            <<js>>
+            +open(i)
+            +close()
+        }
+    }
+
+    IndexPage ..> I18n
+    IndexPage ..> Csrf
+    LoginPage ..> Auth
+    LoginPage ..> Csrf
+    RegisterPage ..> Auth
+    GalleryPage ..> Auth
+    GalleryPage ..> PhotoRepository
+    PhotoEndpoint ..> Auth
+    PhotoEndpoint ..> PhotoRepository
+    ContactHandler ..> Csrf
+    ContactHandler ..> RateLimiter
+    ContactHandler ..> MessageRepository
+    AdminPage ..> Auth
+    AdminPage ..> InviteRepository
+    AdminPage ..> PhotoRepository
+    AdminPage ..> MessageRepository
+
+    Auth --> UserRepository
+    Auth --> InviteRepository
+    Auth --> RateLimiter
+    UserRepository --> Db
+    InviteRepository --> Db
+    PhotoRepository --> Db
+    MessageRepository --> Db
+    RateLimiter --> Db
+
+    UserRepository ..> User
+    InviteRepository ..> Invite
+    PhotoRepository ..> Photo
+    MessageRepository ..> Message
+    User "1" --> "0..*" Invite : creates
+
+    IndexPage ..> ArtistCarousel : includes script
+    IndexPage ..> NavMenu : includes script
+    GalleryPage ..> Lightbox : includes script

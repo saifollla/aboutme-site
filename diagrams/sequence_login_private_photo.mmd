@@ -1,0 +1,58 @@
+%% Sequence diagram: friend logs in and views a private Snoopie photo
+%% Covers US-03, US-04 / AC-06..AC-10. Editable Mermaid source.
+sequenceDiagram
+    autonumber
+    actor F as Friend (browser)
+    participant L as login.php
+    participant A as Auth
+    participant RL as RateLimiter
+    participant DB as MySQL
+    participant G as gallery.php
+    participant P as photo.php
+    participant FS as private_storage/
+
+    F->>L: GET /login.php?lang=kk
+    L-->>F: Login form + CSRF token (Kazakh)
+    F->>L: POST username, password, csrf_token
+    L->>L: verify CSRF token
+    L->>RL: isBlocked(username, ip)
+    RL->>DB: count failures in last 15 min
+    DB-->>RL: n
+    alt n >= 5 (too many attempts)
+        RL-->>L: blocked
+        L-->>F: "Try again later" (no password check)
+    else allowed
+        L->>A: login(username, password)
+        A->>DB: SELECT user WHERE username = ? AND is_active = 1
+        DB-->>A: user row (password_hash, role)
+        alt password_verify() fails
+            A->>RL: recordFailure(username, ip)
+            A-->>L: false
+            L-->>F: "Incorrect username or password"
+        else success
+            A->>A: session_regenerate_id(), store user_id, role, times
+            A->>RL: clearFailures(username, ip)
+            A-->>L: true
+            L-->>F: 302 → /gallery.php (Set-Cookie: Secure, HttpOnly, SameSite=Lax)
+        end
+    end
+
+    F->>G: GET /gallery.php (session cookie)
+    G->>A: requireLogin()
+    A->>DB: is user still active?
+    DB-->>A: yes
+    G->>DB: SELECT photos (id, caption_kk, alt_kk)
+    DB-->>G: photo list
+    G-->>F: HTML grid with img tags pointing to photo.php?id=…
+
+    F->>P: GET /photo.php?id=3 (session cookie)
+    P->>A: requireLogin()
+    alt no valid session (logged out / expired / stranger)
+        P-->>F: 403 Forbidden (no image bytes)
+    else valid session
+        P->>DB: SELECT stored_name WHERE id = 3
+        DB-->>P: "a9f3…c1.webp"
+        P->>FS: read file
+        FS-->>P: bytes
+        P-->>F: 200 image/webp, Cache-Control: private, no-store
+    end

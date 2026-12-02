@@ -1,0 +1,67 @@
+/* Component: hero with floating decorations and cycling greeting (DD-04, DD-05, DD-06) */
+
+.hero {
+  position: relative; overflow: hidden; padding: 20px 0 28px;
+  background: linear-gradient(180deg, var(--white) 0%, var(--soft) 100%);
+}
+.hero__decor { position: absolute; inset: 0; pointer-events: none; }
+.float { position: absolute; color: var(--candy); opacity: .5; width: 28px; height: 28px; animation: float 9s ease-in-out infinite alternate; }
+.float--1 { top: 12%; left: 4%; }
+.float--2 { top: 70%; left: 8%; width: 22px; height: 22px; animation-delay: -2s; }
+.float--3 { top: 20%; right: 6%; width: 20px; height: 20px; animation-delay: -4s; }
+.float--4 { bottom: 14%; right: 12%; width: 34px; height: 34px; animation-delay: -1s; }
+.float--5 { top: 48%; left: 46%; width: 16px; height: 16px; animation-delay: -6s; }
+.float--6 { top: 8%; right: 30%; width: 20px; height: 20px; animation-delay: -3s; }
+.float--7 { bottom: 6%; left: 34%; width: 18px; height: 18px; animation-delay: -5s; }
+.hero.is-offscreen .float, .hero.is-offscreen .hero__greetings span { animation-play-state: paused; }
+@keyframes float {
+  0% { transform: translate3d(0, 0, 0) rotate(0); }
+  50% { transform: translate3d(10px, -18px, 0) rotate(8deg); }
+  100% { transform: translate3d(-8px, -34px, 0) rotate(-6deg); }
+}
+
+/* Greeting that cycles through the three languages (DD-05) */
+.hero__greetings { position: relative; height: 1.7em; margin: 0 0 8px; font-family: var(--font-head); font-weight: 700; color: var(--rose); text-align: center; }
+.hero__greetings span { position: absolute; left: 0; right: 0; opacity: 0; animation: greet 9s infinite; }
+.hero__greetings span:nth-child(2) { animation-delay: 3s; }
+.hero__greetings span:nth-child(3) { animation-delay: 6s; }
+@keyframes greet {
+  0% { opacity: 0; transform: translateY(8px); }
+  6%, 28% { opacity: 1; transform: none; }
+  34%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+
+.hero-slide {
+  display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
+  padding: 24px 20px 28px; border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--white) 0%, var(--soft) 100%);
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.hero-slide--2 { background: linear-gradient(160deg, var(--white) 0%, var(--mist) 60%, #FFD6E5 100%); }
+.hero-slide--3 { background: linear-gradient(160deg, var(--white) 0%, #FCD3E1 100%); }
+.hero-slide__media { width: 170px; flex-shrink: 0; }
+.hero-slide__media .illus, .hero-slide__photo { width: 100%; height: auto; display: block; }
+.hero-slide__photo { border-radius: 50%; aspect-ratio: 1; object-fit: cover; border: 6px solid var(--white); box-shadow: var(--shadow-lg); }
+.hero-slide__media--vinyl .illus { animation: spin 14s linear infinite; }
+.hero-slide__title { font-size: clamp(1.75rem, 6vw, 3rem); font-weight: 800; }
+.hero-slide__text { color: var(--gray); font-size: 1.05rem; max-width: 36em; }
+.hero-slide__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; }
+.hero-slide.is-active .hero-slide__body > * { animation: rise .6s var(--ease-out) both; }
+.hero-slide.is-active .hero-slide__body > :nth-child(2) { animation-delay: .08s; }
+.hero-slide.is-active .hero-slide__body > :nth-child(3) { animation-delay: .16s; }
+.hero-slide.is-active .hero-slide__media { animation: pop .7s var(--ease-out) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+
+@media (min-width: 760px) {
+  .hero { padding: 32px 0 40px; }
+  .hero-slide { flex-direction: row; text-align: left; gap: 40px; padding: 40px 48px; min-height: 380px; }
+  .hero-slide__media { width: 280px; }
+  .hero-slide__actions { justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float { display: none; }
+  .hero__greetings span { animation: none; }
+  .hero__greetings span:first-child { opacity: 1; }
+}

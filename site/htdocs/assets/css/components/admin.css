@@ -1,0 +1,17 @@
+/* Component: owner admin page (FR-08) */
+
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.admin-tabs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); text-decoration: none; font-weight: 600; }
+.admin-section { margin-bottom: 24px; }
+.admin-section h2 { font-size: 1.4rem; }
+.invite-code code { display: inline-block; font-size: 1.3rem; padding: 10px 16px; background: var(--soft); color: var(--berry); border-radius: 12px; letter-spacing: .05em; user-select: all; }
+.table-wrap { overflow-x: auto; margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { color: var(--gray); font-weight: 600; }
+.admin-grid { display: grid; gap: 0 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.admin-photos { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.admin-photos li { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; }
+.admin-photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.message { border-top: 1px solid var(--line); padding: 14px 0; }
+.message__body { white-space: normal; overflow-wrap: anywhere; margin: 6px 0; }

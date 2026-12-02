@@ -1,0 +1,71 @@
+/* Base: design tokens (DD-01 palette, contrast checked), reset, typography, utilities */
+
+:root {
+  --white: #FFFFFF;
+  --mist: #FFF5F8;      /* section background */
+  --soft: #FFE4EE;      /* gradient end, badges */
+  --candy: #F48FB1;     /* decoration only — never text */
+  --rose: #C2185B;      /* buttons, links (5.87:1 on white) */
+  --berry: #AD1457;     /* hover (6.97:1) */
+  --ink: #2E2A32;       /* text (14:1) */
+  --gray: #6B6470;      /* secondary text, input borders (5.7:1) */
+  --line: #F3D3DF;      /* decorative dividers only */
+  --error: #B3261E;
+  --radius: 20px;
+  --radius-lg: 28px;
+  --shadow: 0 8px 24px rgba(194, 24, 91, .08);
+  --shadow-lg: 0 14px 40px rgba(194, 24, 91, .14);
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-head: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --header-h: 64px;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--white);
+  overflow-x: hidden;
+}
+img, svg { max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 .5em; letter-spacing: -.01em; }
+p { margin: 0 0 1em; }
+a { color: var(--rose); text-underline-offset: 3px; }
+a:hover { color: var(--berry); }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 6px; }
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon { width: 1.15em; height: 1.15em; vertical-align: -.2em; flex-shrink: 0; }
+.icon--accent { color: var(--rose); }
+.icon--xl { width: 56px; height: 56px; color: var(--candy); }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.muted { color: var(--gray); }
+.print-only, .print-header { display: none; }
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 200;
+  background: var(--rose); color: var(--white); padding: 10px 16px; border-radius: 12px; font-weight: 600;
+}
+.skip-link:focus { top: 12px; color: var(--white); }
+
+.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.narrow { max-width: 780px; }
+
+/* Shared animations */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* Reduced motion (NFR-03): every animation becomes instant; components add their own extra rules */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

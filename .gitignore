@@ -1,0 +1,47 @@
+# ================================================================
+#  Git ignore rules for the whole SWE_TSIS project
+#  (site/ also has its own .gitignore with the same code rules)
+# ================================================================
+
+# --- Secrets: never commit ---
+site/htdocs/config.php
+config.php
+*.env
+.env*
+
+# --- Private / personal content (02_content_inventory.md) ---
+# Owner's own photos (my_photos/, cat-photos/) are private source material
+photos/
+# Photos uploaded through the admin page
+site/htdocs/private_storage/*
+!site/htdocs/private_storage/.htaccess
+!site/htdocs/private_storage/.gitkeep
+# Optional public photos are fine to commit ONLY after you choose to publish them:
+# site/htdocs/assets/img/me.webp
+# site/htdocs/assets/img/snoopie-teaser.webp
+
+# --- Database files and backups (contain messages, usernames, password hashes) ---
+*.sqlite
+*.sqlite3
+*.db
+*.sql.gz
+backups/
+*-backup.sql
+# (the schema files in site/htdocs/includes/*.sql ARE committed — they hold no data)
+
+# --- Local tools & test output ---
+node_modules/
+__pycache__/
+*.pyc
+shots/
+test-results/
+playwright-report/
+*.log
+
+# --- Editors & operating system ---
+.DS_Store
+._*
+Thumbs.db
+.vscode/
+.idea/
+*.swp

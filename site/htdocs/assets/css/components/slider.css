@@ -1,0 +1,37 @@
+/* Component: slider — native scroll-snap base used by the hero and the artist carousel (DD-08, DD-23) */
+
+.slider { position: relative; }
+.slider__track { position: relative; }
+.slider__track {
+  display: flex; gap: 16px; margin: 0; padding: 8px 0 12px; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.slider__track::-webkit-scrollbar { display: none; }
+.slider__track:focus-visible { outline-offset: 6px; border-radius: var(--radius-lg); }
+.slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+.slider--hero .slide { flex-basis: calc(100% - 28px); }
+.slider--hero .slider__track { padding-inline: 4px 24px; scroll-padding-inline: 4px; }
+.slider--hero .slide { scroll-snap-align: start; }
+@media (min-width: 760px) { .slider--hero .slide { flex-basis: 100%; } .slider--hero .slider__track { padding-inline: 0; } }
+
+.slider__controls { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; }
+.slider__arrow {
+  width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--line); background: var(--white);
+  color: var(--rose); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: transform .15s, background-color .15s, border-color .15s;
+}
+.slider__arrow:hover { background: var(--soft); border-color: var(--candy); transform: scale(1.06); }
+.slider__arrow:disabled { opacity: .4; cursor: default; transform: none; }
+.slider__dots { display: flex; }
+.slider__dot { width: 26px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; }
+.slider__dot::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 999px; background: var(--candy); opacity: .5; transition: width .25s var(--ease-out), margin .25s, opacity .25s, background-color .25s;
+}
+.slider__dot[aria-current="true"]::before { width: 24px; margin-left: -12px; background: var(--rose); opacity: 1; }
+.slider__counter { min-width: 3.2em; text-align: center; color: var(--gray); font-variant-numeric: tabular-nums; font-size: .9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slider__track { scroll-behavior: auto; }
+}

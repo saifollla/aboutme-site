@@ -1,0 +1,16 @@
+/* Page: home-only sections (about, Snoopie teaser) */
+
+.about { text-align: center; }
+.about .section__title { justify-content: center; }
+.about__text { font-size: 1.15rem; }
+
+.snoopie { display: grid; gap: 24px; align-items: center; text-align: center; }
+.snoopie__media { width: 100%; max-width: 280px; margin: 0 auto; }
+.snoopie__media .illus, .snoopie__media img { display: block; width: 100%; height: auto; }
+.snoopie__media img { border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+.snoopie .section__title { justify-content: center; }
+@media (min-width: 760px) {
+  .snoopie { grid-template-columns: 2fr 3fr; text-align: left; }
+  .snoopie .section__title { justify-content: flex-start; }
+  .snoopie__media { max-width: 340px; }
+}

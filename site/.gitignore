@@ -1,0 +1,9 @@
+# Secrets and private data — never commit
+htdocs/config.php
+htdocs/private_storage/*
+!htdocs/private_storage/.htaccess
+!htdocs/private_storage/.gitkeep
+*.sqlite
+*.log
+.DS_Store
+node_modules/

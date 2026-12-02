@@ -1,0 +1,23 @@
+/* Component: buttons (.btn, .btn--primary/outline/ghost/sm/block, .link-button) */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 48px; padding: .7em 1.4em; border-radius: 999px;
+  border: 2px solid transparent; font-weight: 600; line-height: 1.2; text-decoration: none;
+  cursor: pointer; transition: transform .18s var(--ease-out), box-shadow .18s, background-color .18s, color .18s;
+}
+.btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: var(--shadow-lg); }
+.btn:active { transform: scale(.97); }
+.btn--primary { background: var(--rose); color: var(--white); }
+.btn--primary:hover { background: var(--berry); color: var(--white); }
+.btn--outline { background: var(--white); color: var(--rose); border-color: var(--rose); }
+.btn--outline:hover { background: var(--soft); color: var(--berry); }
+.btn--ghost { background: transparent; color: var(--rose); border-color: var(--line); }
+.btn--ghost:hover { background: var(--mist); color: var(--berry); box-shadow: none; }
+.btn--sm { min-height: 44px; padding: .45em 1em; font-size: .9rem; }
+.btn--block { width: 100%; }
+.link-button {
+  background: none; border: 0; padding: 0 .25em; min-height: 44px; color: var(--rose);
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: .35em;
+}
+.link-button:hover { color: var(--berry); }
