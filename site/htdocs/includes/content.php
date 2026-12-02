@@ -39,11 +39,20 @@ return [
         ['key' => 'tutor',   'icon' => 'book',  'state' => 'done', 'tags' => ['programming', 'english', 'math', 'ielts']],
     ],
 
-    // Achievement flip cards (Achievements tab). Texts: ach.<key>.front/back. "fun" = labelled as a fun fact.
+    // Achievement flip cards (Achievements tab). Texts: ach.<key>.front/back/img_alt. "fun" = labelled as a fun fact.
+    // "photo" = proof photo on the back of the card (800×600 WebP, metadata stripped, personal details blurred, DD-30).
     'achievements' => [
-        ['key' => 'ielts',   'sticker' => 'ielts'],
-        ['key' => 'concert', 'sticker' => 'concert'],
-        ['key' => 'gta',     'sticker' => 'gta', 'fun' => true],
+        ['key' => 'ielts',   'sticker' => 'ielts',   'photo' => 'assets/img/achievements/ach-ielts.webp'],
+        ['key' => 'concert', 'sticker' => 'concert', 'photo' => 'assets/img/achievements/ach-concert.webp'],
+        ['key' => 'gta',     'sticker' => 'gta',     'photo' => 'assets/img/achievements/ach-gta.webp', 'fun' => true],
+    ],
+
+    // Cooking photos (Interests tab). Texts: cooking.<key>.caption/alt. 640×640 WebP, metadata stripped (DD-30).
+    'cooking' => [
+        ['key' => 'pasta',   'src' => 'assets/img/cooking/cook-pasta.webp'],
+        ['key' => 'dinner',  'src' => 'assets/img/cooking/cook-dinner.webp'],
+        ['key' => 'waffles', 'src' => 'assets/img/cooking/cook-waffles.webp'],
+        ['key' => 'muffins', 'src' => 'assets/img/cooking/cook-muffins.webp'],
     ],
 
     // Optional public photos: drop the file in and it replaces the illustration automatically.

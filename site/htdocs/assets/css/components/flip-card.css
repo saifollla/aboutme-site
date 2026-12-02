@@ -36,3 +36,14 @@
   .fact[aria-pressed="true"] .fact__back { opacity: 1; }
   .fact[aria-pressed="true"] .fact__front { opacity: 0; }
 }
+
+/* Achievement cards with a proof photo on the back (DD-30) */
+.fact--photo { height: 400px; }
+.fact--photo .fact__back {
+  justify-content: flex-start; gap: 0; padding: 12px 12px 16px; background: var(--white); color: var(--ink);
+  border: 1px solid var(--line); font-family: var(--font-body); font-weight: 400; font-size: .98rem; line-height: 1.45; text-align: left;
+}
+.fact__photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: calc(var(--radius) - 8px); background: var(--soft); }
+.fact__text { display: block; width: 100%; padding: 12px 6px 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .fact--photo { height: 370px; } }
+@media (max-width: 340px) { .fact--photo { height: 400px; } .fact--photo .fact__back { font-size: .92rem; } }

@@ -361,6 +361,29 @@ A thin pink line at the very top of the screen grows as you scroll the page.
 | ✅ Real photos | Personal, trustworthy | Privacy: tight crops, metadata removed, no other people, only one public cat photo; the rest stays in the private gallery |
 | Torn paper via clip-path | No images needed, sharp at any size | The tear pattern is the same on every visit |
 
+### DD-30 Proof photos on achievement cards + Cooking interest (added 2026-12-02)
+
+**What:**
+- Tapping an achievement card still flips it (DD-10), but the back now shows a **proof photo** with a short explanation under it, instead of a single line of text.
+- The Interests tab gets a third block, **Cooking**: four small taped polaroids (pasta, big dinner, waffles, muffins) between Snoopie and music.
+- Photos are public files in `assets/img/achievements/` and `assets/img/cooking/`, listed in `includes/content.php`. Texts and alt texts are in `lang/*.json`.
+
+**Privacy work on the photos:**
+- All were re-encoded to small WebP files, which **removes all metadata**. Every original JPEG contained **GPS coordinates**.
+- The IELTS folder shows the name, birth date and candidate number, so that area is **blurred**.
+- The two selfies were mirrored (text was backwards) and were flipped back.
+- Wine bottles were cropped out of the waffles photo. The concert photo was cropped to the stage; the crowd is only seen from behind.
+- The two HEIC originals (IELTS, muffins) were converted to JPEG first (kept in `photos/converted_from_heic/`, which is not in Git).
+
+**Why:** a photo makes an achievement believable and more personal than a sentence. Cooking photos show a new side of the owner.
+
+**Trade-offs:**
+| | Pros | Cons |
+|---|---|---|
+| ✅ Photo on the back of the flip card | Reuses the existing component and gesture; nothing new to learn | Cards are taller (400 px on desktop); the photo is small, with no zoom (a lightbox inside a button isn't valid HTML) |
+| ✅ Public, pre-processed images | Fast (25–70 KB each), no login needed, no metadata | Anyone can save them; only the owner's own photos are used, with personal details blurred |
+| ✅ Cooking as polaroids | Matches the scrapbook style (DD-29) | 4 more images on the page; they load lazily, only when the Interests tab is opened |
+
 ---
 
 ## G. More ideas you may add (all optional, "Could have")

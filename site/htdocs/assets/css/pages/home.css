@@ -42,4 +42,13 @@
   .interest--cat { grid-template-columns: auto 1fr; text-align: left; justify-items: start; gap: 40px; }
   .interest--cat .interest__title { justify-content: flex-start; }
 }
+.interest--cooking { display: block; }
+.cooking { list-style: none; margin: 18px 0 0; padding: 8px 0 0; display: grid; gap: 22px 18px; grid-template-columns: repeat(2, 1fr); justify-items: center; }
+.cooking .polaroid--mini { width: 100%; max-width: 220px; padding: 9px 9px 0; }
+.cooking .polaroid--mini figcaption { font-size: 1rem; padding: 10px 0 12px; }
+.cooking li:nth-child(odd) .polaroid { transform: rotate(-3deg); }
+.cooking li:nth-child(even) .polaroid { transform: rotate(2.5deg); }
+.cooking li:nth-child(3n) .polaroid { transform: rotate(-1.5deg); }
+.cooking li .polaroid:hover { transform: rotate(0deg) scale(1.04); }
+@media (min-width: 760px) { .cooking { grid-template-columns: repeat(4, 1fr); } }
 .interest--music { display: block; }

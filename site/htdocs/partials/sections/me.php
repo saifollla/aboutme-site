@@ -11,7 +11,7 @@ $tabs = [
     ['id' => 'achievements', 'icon' => 'sparkle', 'label' => t('nav.achievements'),
      'html' => render('sections/panels/achievements', ['achievements' => $content['achievements']])],
     ['id' => 'interests', 'icon' => 'paw', 'label' => t('nav.interests'), 'class' => 'no-print',
-     'html' => render('sections/panels/interests', ['artists' => $content['artists'], 'catPhoto' => $catPhoto])],
+     'html' => render('sections/panels/interests', ['artists' => $content['artists'], 'cooking' => $content['cooking'], 'catPhoto' => $catPhoto])],
 ];
 ?>
 <section id="me" class="section section--tabs reveal">

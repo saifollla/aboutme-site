@@ -75,6 +75,14 @@ check('DD-29 tabs are accessible (tablist, tabs, panels)', 'role="tablist"' in h
 check('DD-29 tab bar hidden without JS (panels stacked)', re.search(r'role="tablist"[^>]*hidden', home) is not None)
 check('DD-29 seven stickers link to tabs', len(re.findall(r'data-sticker', home)) == 7 and all(f'href="#{x}" data-sticker' in home for x in ['experience', 'achievements', 'interests']))
 check('DD-29 stickers have accessible names', len(re.findall(r'data-sticker\s+aria-label="[^"]+"', home)) == 7)
+ach_imgs = re.findall(r'<img class="fact__photo" src="([^"]+)"[^>]*alt="([^"]+)"', home)
+check('DD-30 three achievement cards show a proof photo with alt text', len(ach_imgs) == 3)
+check('DD-30 cooking interest with four photos', 'id="cooking"' in home and home.count('assets/img/cooking/') == 4)
+_bad = []
+for src in [x[0] for x in ach_imgs] + re.findall(r'src="([^"]*assets/img/cooking/[^"]+)"', home):
+    st, _, body = req(client()[0], src.split('?')[0] if src.startswith('/') else '/' + src.split('?')[0])
+    if st != 200 or b'EXIF' in body[:4096] or b'GPS' in body[:4096]: _bad.append((src, st))
+check('DD-30 public photos load and carry no EXIF/GPS', not _bad, _bad)
 check('content: work, IELTS, concert, GTA', all(s in home for s in ['Android developer', 'Tutor', 'IELTS 7.0', 'Kanye West', 'GTA 6']))
 check('public photos have alt text', 'alt="Photo of Aizere"' in home and 'alt="Snoopie the cat"' in home)
 check('self-hosted font only (no Google Fonts)', 'fonts.googleapis' not in home and 'fonts.gstatic' not in home)

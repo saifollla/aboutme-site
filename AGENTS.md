@@ -177,6 +177,7 @@ The code is split into **reusable components** (DD-28). Before you write new mar
 |---|---|
 | First name "Aizere" (kk/ru "Айзере") | Public. The name comes from `config.php → owner_name`, so never hard-code it. |
 | Her photo (cropped, no metadata), work as Android developer (no employer named), self-employed tutor (programming, English, math, IELTS), IELTS 7.0, Kanye West concert in Istanbul | Public (owner's choice, 2026-12-02). No dates or employer names were given, so don't invent them. |
+| Achievement proof photos (`assets/img/achievements/`): IELTS selfie with the results folder, Kanye West stage view, GTA 6 selfie; cooking photos (`assets/img/cooking/`) | Public (owner's choice, 2026-12-02, DD-30). Re-encoded as WebP with **no metadata** (the originals had GPS). The name / birth date / candidate number on the IELTS folder are **blurred**; wine bottles cropped out of the waffles photo; strangers at the concert are only seen from behind. Dates in the captions come from the photo files; correct them in `lang/*.json` if wrong. |
 | KBTU / School of IT & Engineering / 2024–2028 / 3rd year | Public |
 | NIS 2018–2024, CS & physics | Public |
 | Snoopie's name | Public. **Snoopie's photos are Private**: login-only, `private_storage/`. At most one public teaser image (`assets/img/snoopie-teaser.webp`) if the owner chooses. |
@@ -190,6 +191,7 @@ The code is split into **reusable components** (DD-28). Before you write new mar
   - No artist photos, album covers, lyrics or audio files. Artist cards use self-drawn vinyl SVGs with generic icons.
   - The KBTU/NIS logos are used small in the timeline (owners: the institutions).
   - The GTA 6 logo is **not** used: it's a trademark, and the provided JPEG has a baked-in checkerboard.
+  - The GTA 6 proof photo is the owner's own selfie in front of her TV; the game art on screen appears incidentally. Don't crop it to just the game art or use it as a logo.
 - **Honesty:**
   - "Bought GTA 6" and "become happy" are labelled as fun facts and are hidden from the printed CV by default.
   - Never invent achievements, grades, certificates or dates.

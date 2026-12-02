@@ -1,7 +1,8 @@
 <?php
 /**
- * Interests tab: my cat Snoopie (public teaser → private gallery) and music (FR-03 carousel).
+ * Interests tab: my cat Snoopie (public teaser → private gallery), cooking (DD-30) and music (FR-03 carousel).
  * @var array       $artists
+ * @var array       $cooking  [['key','src'], …] from includes/content.php
  * @var string|null $catPhoto
  */
 $total = count($artists);
@@ -25,6 +26,17 @@ foreach ($artists as $i => $a) {
     <p><?= te('snoopie.text') ?></p>
     <a class="btn btn--primary" href="<?= e(url('/gallery.php')) ?>"><?= icon('lock') ?> <?= te('snoopie.btn') ?></a>
   </div>
+</div>
+
+<div class="interest interest--cooking" id="cooking">
+  <h4 class="interest__title"><?= icon('pot', 'icon icon--accent') ?> <?= te('cooking.title') ?></h4>
+  <p class="section__subtitle"><?= te('cooking.text') ?></p>
+  <ul class="cooking">
+    <?php foreach ($cooking as $dish): ?>
+      <li><?= render('components/polaroid', ['src' => $dish['src'], 'width' => 640, 'height' => 640, 'class' => 'polaroid--small polaroid--mini',
+          'alt' => t('cooking.' . $dish['key'] . '.alt'), 'caption' => t('cooking.' . $dish['key'] . '.caption')]) ?></li>
+    <?php endforeach; ?>
+  </ul>
 </div>
 
 <div class="interest interest--music" id="music">

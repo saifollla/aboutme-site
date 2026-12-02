@@ -1,6 +1,6 @@
 <?php
 /**
- * Achievements tab: flip cards with sticker artwork (DD-10, DD-29).
+ * Achievements tab: flip cards with sticker artwork; the back shows a proof photo + explanation (DD-10, DD-29, DD-30).
  * @var array $achievements  from includes/content.php
  */
 ?>
@@ -13,6 +13,8 @@
         'front' => t('ach.' . $a['key'] . '.front'),
         'back' => t('ach.' . $a['key'] . '.back'),
         'tag' => !empty($a['fun']) ? t('ach.fun') : null,
+        'photo' => $a['photo'] ?? null,
+        'photoAlt' => t('ach.' . $a['key'] . '.img_alt'),
     ]) ?>
   <?php endforeach; ?>
 </ul>
