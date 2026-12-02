@@ -1,16 +1,17 @@
 <?php
 /**
- * Experience tab: education timeline (+ graduation countdown, DD-25) and work timeline.
+ * Experience tab: work timeline and education timeline (+ graduation countdown, DD-25).
+ * Both lists run newest first: expected/current at the top, earlier below.
  * @var array     $work       from includes/content.php
  * @var Countdown $countdown
  */
 $education = [
-    ['state' => 'done', 'years' => t('edu.nis.years'), 'name' => t('edu.nis.name'), 'desc' => t('edu.nis.desc'),
-     'logo' => ['src' => 'assets/img/logos/nis.webp', 'width' => 110, 'height' => 49, 'alt' => t('edu.nis.logo_alt'), 'wide' => true]],
-    ['state' => 'current', 'years' => t('edu.kbtu.years'), 'name' => t('edu.kbtu.name'), 'desc' => t('edu.kbtu.desc'),
-     'logo' => ['src' => 'assets/img/logos/kbtu.webp', 'width' => 56, 'height' => 56, 'alt' => t('edu.kbtu.logo_alt')]],
     ['state' => 'future', 'years' => t('edu.grad.years'), 'name' => t('edu.grad.name'), 'desc' => t('edu.grad.desc'),
      'icon' => 'cap', 'extra' => render('components/countdown', ['countdown' => $countdown])],
+    ['state' => 'current', 'years' => t('edu.kbtu.years'), 'name' => t('edu.kbtu.name'), 'desc' => t('edu.kbtu.desc'),
+     'logo' => ['src' => 'assets/img/logos/kbtu.webp', 'width' => 56, 'height' => 56, 'alt' => t('edu.kbtu.logo_alt')]],
+    ['state' => 'done', 'years' => t('edu.nis.years'), 'name' => t('edu.nis.name'), 'desc' => t('edu.nis.desc'),
+     'logo' => ['src' => 'assets/img/logos/nis.webp', 'width' => 110, 'height' => 49, 'alt' => t('edu.nis.logo_alt'), 'wide' => true]],
 ];
 $jobs = [];
 foreach ($work as $w) {

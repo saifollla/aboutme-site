@@ -1,5 +1,5 @@
 /**
- * Form helpers: show/hide password, character counter, print buttons (DD-26),
+ * Form helpers: show/hide password, character counter,
  * and moving keyboard focus to a server message (success/error) after a redirect.
  */
 import { $, $$ } from './utils.js';
@@ -29,7 +29,6 @@ function initCounters() {
 }
 
 function initPrintButtons() {
-  $$('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
 }
 
 function focusServerMessage() {

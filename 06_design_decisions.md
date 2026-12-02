@@ -258,7 +258,7 @@ A thin pink line at the very top of the screen grows as you scroll the page.
 - Plural rules in 3 languages add a little complexity.
 
 ### DD-26 Print-friendly CV view 🖨
-**What:** a button **"Print / Save as PDF"** in the About section and footer. Pressing it opens the browser's print dialog (`window.print()`). A special **print stylesheet** (`@media print`) turns the same page into a clean 1-page summary:
+**What:** ~~a button **"Print / Save as PDF"** in the About section and footer~~ — *update 2026-12-02: the owner removed both buttons. The print stylesheet stays, so printing the page from the browser (Ctrl/Cmd + P) still gives the clean summary below.* Printing opens the browser's print dialog. A special **print stylesheet** (`@media print`) turns the same page into a clean 1-page summary:
 
 | Shown in print | Hidden in print |
 |---------------|----------------|

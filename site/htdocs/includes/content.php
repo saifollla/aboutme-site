@@ -44,7 +44,7 @@ return [
     'achievements' => [
         ['key' => 'ielts',   'sticker' => 'ielts',   'photo' => 'assets/img/achievements/ach-ielts.webp'],
         ['key' => 'concert', 'sticker' => 'concert', 'photo' => 'assets/img/achievements/ach-concert.webp'],
-        ['key' => 'gta',     'sticker' => 'gta',     'photo' => 'assets/img/achievements/ach-gta.webp', 'fun' => true],
+        ['key' => 'gta',     'sticker' => 'gta',     'photo' => 'assets/img/achievements/ach-gta.webp'],
     ],
 
     // Cooking photos (Interests tab). Texts: cooking.<key>.caption/alt. 640×640 WebP, metadata stripped (DD-30).

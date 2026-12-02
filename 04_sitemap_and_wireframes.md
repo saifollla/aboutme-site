@@ -347,7 +347,7 @@ Mobile: the same card sits under the "2028 🎓" point of the vertical timeline.
 
 ### D9 · Footer with paw-trail toggle (desktop)
 ```
-│  © 2026 · Privacy · 🖨 Print CV · 🐾 Paw trail: [ON ●]       KK|RU|EN │
+│  © 2026 · Privacy · 🐾 Paw trail: [ON ●]                  KK|RU|EN │
 │                    🐾                                                  │
 │               🐾       ↖ cursor                                       │
 ```

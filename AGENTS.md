@@ -193,7 +193,7 @@ The code is split into **reusable components** (DD-28). Before you write new mar
   - The GTA 6 logo is **not** used: it's a trademark, and the provided JPEG has a baked-in checkerboard.
   - The GTA 6 proof photo is the owner's own selfie in front of her TV; the game art on screen appears incidentally. Don't crop it to just the game art or use it as a logo.
 - **Honesty:**
-  - "Bought GTA 6" and "become happy" are labelled as fun facts and are hidden from the printed CV by default.
+  - "Become happy" is labelled as a fun fact. GTA 6 is shown as a normal achievement, without the "fun fact" badge (owner's choice, 2026-12-02).
   - Never invent achievements, grades, certificates or dates.
   - The graduation date is shown as "expected".
 - **AI-written text is a draft.** Kazakh and Russian strings need native-speaker review. Don't add gender stereotypes. In Russian the owner is «студентка» and Snoopie is «котик».
@@ -244,7 +244,8 @@ The code is split into **reusable components** (DD-28). Before you write new mar
   - The Spotify player is **click-to-load**, and switching cards closes the player.
   - Walking paw on the education timeline, light hero parallax, a scroll-progress bar, and fact cards that flip and can be dragged.
   - Graduation countdown, calculated server-side.
-  - Print CV through `print.css`, which never prints private content.
+  - Print CV through `print.css` (browser Print only; the owner removed the print buttons on 2026-12-02), which never prints private content.
+  - Timelines (work and education) are listed newest first: expected/current at the top, earlier below.
   - Paw cursor trail on desktop only: a toggle remembered in `localStorage`, at most 8 paws, paused over forms.
 - **Performance budget:** the first load stays under 1 MB (currently about 25 KB gzipped), LCP under 2.5 s on 4G, images in WebP with `width`/`height` set and `loading="lazy"` below the fold.
 
