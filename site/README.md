@@ -15,7 +15,7 @@ site/
 ├── README.md                 ← this file
 ├── .gitignore
 ├── tests/                    ← automated tests (run on your computer, not uploaded)
-│   ├── test_site.py          ← 74 checks: AC-01…AC-15, security headers, CSRF, XSS, SQLi…
+│   ├── test_site.py          ← 81 checks: AC-01…AC-15, security headers, CSRF, XSS, SQLi…
 │   └── visual.js             ← browser checks: 320–1920 px layout, keyboard, swipe, a11y
 └── htdocs/                   ← UPLOAD THE CONTENTS OF THIS FOLDER to InfinityFree "htdocs"
     ├── index.php             ← home page: gathers data, renders the sections
@@ -31,14 +31,15 @@ site/
     ├── includes/  ⛔          ← PHP logic: bootstrap, helpers, components (render), content (data),
     │                            Auth, I18n, Csrf, RateLimiter, Db, PhotoProcessor, Countdown, SQL schema
     ├── partials/  ⛔          ← header, footer, icons, error page
-    │   ├── sections/         ← home sections: hero, about, education, music, snoopie, facts, contact
-    │   └── components/       ← reusable templates: form_field, alert, slider_controls, artist_card, …
+    │   ├── sections/         ← home: hero (stickers), about, me (tabs) + panels/, contact (paper note)
+    │   └── components/       ← reusable templates: sticker, polaroid, tabs, form_field, alert, artist_card, …
     ├── lang/      ⛔          ← kk.json  ru.json  en.json  (all texts)
     ├── private_storage/ ⛔    ← uploaded private photos (random names, never public)
     └── assets/
         ├── css/              ← base, layout, effects, print + components/*.css + pages/home.css
         ├── js/               ← main.js (entry) + modules/*.js (one feature per file)
-        └── img/              ← logos, favicon
+        ├── fonts/            ← Lora (self-hosted, SIL OFL)
+        └── img/              ← logos, favicon, me.webp, snoopie-teaser.webp (public, metadata removed)
 ```
 ⛔ = blocked from the web (answers 404).
 
@@ -56,6 +57,7 @@ site/
 | NFR-05 security headers, hashing, cookies, CSRF, prepared SQL, rate limit | `includes/helpers.php`, `Auth.php`, `Csrf.php`, `RateLimiter.php`, `Db.php` |
 | DD-23 hero slider · DD-24 walking paw / parallax / draggable cards / progress bar | `sections/hero.php`, `css/components/hero.css`, `js/modules/scroll-effects.js`, `flip-cards.js` |
 | DD-25 graduation countdown · DD-26 print CV · DD-27 paw trail | `includes/Countdown.php` + `components/countdown.php`, `css/print.css`, `js/modules/paw-trail.js` |
+| DD-29 notebook design: stickers, tabs, paper note | `sections/hero.php`, `components/sticker.php` + `tabs.php`, `includes/stickers.php`, `js/modules/stickers.js` + `tabs.js`, `css/components/sticker.css`, `tabs.css`, `paper-note.css` |
 | DD-28 reusable components | `includes/components.php` (`render()`), `partials/components/`, `css/components/`, `js/modules/` |
 
 ---
@@ -146,7 +148,7 @@ Open http://127.0.0.1:8080/setup.php, create the owner, then browse the site.
 
 **Automated tests** (with the local server running, on a fresh database):
 ```bash
-python3 tests/test_site.py          # 74 checks, needs DB path: TEST_DB=/absolute/path/dev.sqlite
+python3 tests/test_site.py          # 81 checks, needs DB path: TEST_DB=/absolute/path/dev.sqlite
 node tests/visual.js                # needs Playwright: npm i -D playwright && npx playwright install chromium
 ```
 Note: `php -S` ignores `.htaccess`, so the "folder blocked" rules can only be tested on the real host (step 8 above).

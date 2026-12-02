@@ -13,10 +13,14 @@ import { initFlipCards } from './modules/flip-cards.js';
 import { initPawTrail } from './modules/paw-trail.js';
 import { initForms } from './modules/forms.js';
 import { initLightbox } from './modules/lightbox.js';
+import { initTabs } from './modules/tabs.js';
+import { initStickers } from './modules/stickers.js';
 
 document.documentElement.classList.add('js');
 
 initMenu();
+initTabs();
+initStickers();
 initScrollSpy();
 initScrollEffects();
 initReveal();

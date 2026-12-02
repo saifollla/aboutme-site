@@ -1,0 +1,37 @@
+/* Component: torn paper note with glitter washi tape — tilted, "pops" on hover or while typing (DD-29) */
+
+.paper-note {
+  position: relative; max-width: 760px; margin: 0 auto; transform: rotate(-1.6deg);
+  transition: transform .5s var(--spring), filter .3s;
+  filter: drop-shadow(0 14px 24px rgba(74, 29, 58, .16)) drop-shadow(0 2px 3px rgba(74, 29, 58, .08));
+}
+.paper-note:hover, .paper-note:focus-within {
+  transform: rotate(0deg) translateY(-6px) scale(1.012);
+  filter: drop-shadow(0 26px 40px rgba(74, 29, 58, .22)) drop-shadow(0 2px 3px rgba(74, 29, 58, .08));
+}
+.paper-note:focus-within { transform: none; } /* steady while typing */
+.paper-note__sheet {
+  background: #fff; padding: 64px clamp(20px, 6vw, 64px) 72px; text-align: center;
+  clip-path: polygon(0.0% 0.60%, 2.9% 0.58%, 5.9% 0.27%, 8.8% 1.17%, 11.8% 0.13%, 14.7% 0.96%, 17.6% 0.66%, 20.6% 0.10%, 23.5% 0.91%, 26.5% 0.07%, 29.4% 0.78%, 32.4% 0.13%, 35.3% 0.16%, 38.2% 0.76%, 41.2% 1.49%, 44.1% 0.22%, 47.1% 0.40%, 50.0% 1.13%, 52.9% 1.71%, 55.9% 1.04%, 58.8% 0.71%, 61.8% 1.76%, 64.7% 0.08%, 67.6% 1.55%, 70.6% 0.52%, 73.5% 0.26%, 76.5% 0.21%, 79.4% 0.56%, 82.4% 1.47%, 85.3% 0.33%, 88.2% 1.05%, 91.2% 1.15%, 94.1% 0.67%, 97.1% 0.99%, 100.0% 0.60%, 100.0% 99.40%, 97.1% 99.89%, 94.1% 99.89%, 91.2% 99.63%, 88.2% 98.78%, 85.3% 99.23%, 82.4% 99.43%, 79.4% 98.95%, 76.5% 99.18%, 73.5% 99.46%, 70.6% 98.57%, 67.6% 98.74%, 64.7% 99.56%, 61.8% 98.97%, 58.8% 99.05%, 55.9% 98.42%, 52.9% 98.69%, 50.0% 99.48%, 47.1% 98.24%, 44.1% 99.79%, 41.2% 99.25%, 38.2% 98.64%, 35.3% 99.73%, 32.4% 99.12%, 29.4% 99.93%, 26.5% 98.80%, 23.5% 98.62%, 20.6% 98.97%, 17.6% 98.42%, 14.7% 99.44%, 11.8% 98.75%, 8.8% 98.93%, 5.9% 98.96%, 2.9% 99.18%, 0.0% 99.40%);
+}
+.paper-note__tape {
+  position: absolute; top: -18px; left: 8%; width: min(220px, 46%); height: 46px; z-index: 2; transform: rotate(-7deg);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, .95) 0 1px, transparent 1.6px) 0 0 / 9px 9px,
+    radial-gradient(circle, rgba(255, 255, 255, .7) 0 1px, transparent 1.6px) 4px 5px / 13px 11px,
+    linear-gradient(110deg, rgba(232, 106, 146, .85), rgba(244, 143, 177, .85) 45%, rgba(214, 51, 108, .85));
+  clip-path: polygon(3% 12%, 0 48%, 4% 88%, 97% 96%, 100% 58%, 96% 6%);
+  transition: background-position 1.2s ease;
+}
+.paper-note:hover .paper-note__tape { background-position: 18px 9px, -14px 7px, 0 0; }
+.paper-note__kicker { font: italic 700 clamp(1.6rem, 5vw, 2.3rem)/1.1 var(--font-script); color: var(--rose); margin: 0 0 6px; transform: rotate(-3deg); }
+.paper-note__title { font-size: clamp(2rem, 6vw, 3rem); margin-bottom: .3em; }
+.paper-note__intro { color: var(--gray); max-width: 34em; margin: 0 auto 22px; }
+.perks { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.perks li { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--ink); font-size: .95rem; }
+.perks__icon { display: inline-flex; width: 52px; height: 52px; align-items: center; justify-content: center; border-radius: 50%; background: var(--soft); color: var(--rose); transition: transform .3s var(--spring); }
+.perks__icon--lilac { background: #F1E1F8; color: var(--lilac); }
+.perks__icon--peach { background: #FFE6DA; color: #B4441C; }
+.perks li:hover .perks__icon { transform: rotate(-10deg) scale(1.12); }
+.paper-note__form { text-align: left; }
+@media (prefers-reduced-motion: reduce) { .paper-note, .paper-note:hover { transition: none; transform: none; } }

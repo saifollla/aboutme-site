@@ -1,0 +1,7 @@
+Lora (lora.woff, lora-italic.woff)
+Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic)
+
+Licensed under the SIL Open Font License, Version 1.1.
+Full licence text: https://openfontlicense.org/open-font-license-official-text/
+
+These files are subsets (Latin, Cyrillic incl. Kazakh letters) converted to WOFF for this website.

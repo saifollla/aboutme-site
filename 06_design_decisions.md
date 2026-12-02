@@ -326,6 +326,43 @@ A thin pink line at the very top of the screen grows as you scroll the page.
 
 ---
 
+### DD-29 Notebook-scrapbook redesign with interactive stickers and tabs (added 2026-12-02)
+*Inspired by the layout idea of an author's site the owner liked. Only the **idea** is reused. All artwork, text and photos are our own.*
+
+**What changed:**
+- **Notebook paper background:** very light pink with faint blue ruled lines and pink margin lines (CSS only, no images).
+- **Hero:**
+  - Aizere's photo as a **polaroid** with washi tape. It straightens and lifts on hover.
+  - The name in a big **Lora** serif with a beating heart and a hand-drawn underline.
+  - A handwritten-style tagline (Lora italic).
+  - **7 stickers** around it: KBTU cap, IELTS 7.0 rosette, Snoopie photo, Android phone, Istanbul concert ticket, GTA 6 controller, "on repeat" vinyl. Their shapes and colours are self-drawn SVG; a CSS filter gives them a white die-cut outline.
+- **Sticker behaviour:**
+  - They float gently, wiggle and grow on hover, and show a small "→ Achievements" bubble.
+  - On a mouse they drift slightly with the pointer (parallax).
+  - On click they **pop** and **open the matching tab**.
+- **Tabs replace separate sections.** **Experience** (work + education timelines, countdown), **Achievements** (IELTS 7.0, Kanye West concert in Istanbul, GTA 6 as flip cards with sticker art) and **Interests** (Snoopie + music carousel).
+  - The tabs look like **notebook index tabs** and follow the WAI-ARIA tabs pattern: arrow keys, Home/End, `aria-selected`.
+  - Menu links and stickers (`#experience`, `#achievements`, `#interests`) open the right tab, and the Back button works.
+  - **Without JavaScript** the tab bar is hidden and all panels are shown one after another.
+- **Contact** sits on a **torn paper note** (CSS `clip-path`) with glitter washi tape. It's slightly tilted and **pops up** (straightens and lifts) on hover, and stays still while typing. It has three privacy points with icons: only I read it, deleted after 90 days, no email needed.
+- **About** is a taped **index card** with ruled lines.
+- **Font:** Lora (SIL Open Font License), **self-hosted**, cut down to Latin + Russian + **Kazakh letters**. That's 2 files, about 150 KB, with no Google requests. This replaces the system-font choice in DD-02 for headings; body text stays the system font.
+- **Photos:** the owner chose to publish her photo and one Snoopie photo. Both were cropped (the city background is mostly removed) and re-encoded, which **strips all metadata**. Four of the original cat photos contained **GPS coordinates**; those were never published. GPS-free copies were prepared for upload to the private gallery.
+- **Replaced:** the hero slider (DD-23) and the separate Education / Music / Snoopie / Fun-facts sections. The slider component is still used for the music carousel.
+
+**Why:** a scrapbook look is personal, playful and "girlie" without being all pink. Stickers turn the first screen into a menu you can play with. Tabs keep a long one-page site short on phones.
+
+**Trade-offs:**
+| | Pros | Cons |
+|---|---|---|
+| ✅ Stickers as navigation | Fun, memorable, invites exploring | Decorative elements must stay accessible: each sticker is a real link with a translated `aria-label`; animations stop under reduced motion |
+| ✅ Tabs | Short page, clear grouping | Content in hidden tabs isn't seen at a glance; we compensate with stickers and menu links that open tabs, and print shows all tabs |
+| ✅ Self-hosted Lora | Strong character, Kazakh letters, no tracking | +150 KB on first visit (cached afterwards) |
+| ✅ Real photos | Personal, trustworthy | Privacy: tight crops, metadata removed, no other people, only one public cat photo; the rest stays in the private gallery |
+| Torn paper via clip-path | No images needed, sharp at any size | The tear pattern is the same on every visit |
+
+---
+
 ## G. More ideas you may add (all optional, "Could have")
 
 | Idea | What it is | Trade-off |

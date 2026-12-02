@@ -16,12 +16,34 @@ return [
         ['key' => 'tupac',     'name' => '2Pac',          'spotify' => '1ZwdS5xdxEREPySFridCfh', 'color' => '#880E4F', 'icon' => 'rose'],
     ],
 
-    // Fun-fact flip cards: text keys facts.N.front / facts.N.back in lang/*.json
-    'facts' => [
-        ['n' => 1, 'icon' => 'gamepad'],
-        ['n' => 2, 'icon' => 'music'],
-        ['n' => 3, 'icon' => 'flower'],
-        ['n' => 4, 'icon' => 'atom'],
+    // Hero stickers (DD-29): artwork in includes/stickers.php, label key sticker.<id>,
+    // "target" = the tab that opens when the sticker is clicked.
+    'stickers' => [
+        'left'  => [
+            ['id' => 'kbtu',    'target' => 'experience'],
+            ['id' => 'ielts',   'target' => 'achievements'],
+            ['id' => 'snoopie', 'target' => 'interests'],
+        ],
+        'right' => [
+            ['id' => 'android', 'target' => 'experience'],
+            ['id' => 'concert', 'target' => 'achievements'],
+            ['id' => 'gta',     'target' => 'achievements'],
+            ['id' => 'music',   'target' => 'interests'],
+        ],
+    ],
+
+    // Work timeline (Experience tab). Texts: work.<key>.years/name/desc, tags: tag.<tag>.
+    // No dates were given — add them in lang/*.json (work.<key>.years) when you want.
+    'work' => [
+        ['key' => 'android', 'icon' => 'phone', 'state' => 'current'],
+        ['key' => 'tutor',   'icon' => 'book',  'state' => 'done', 'tags' => ['programming', 'english', 'math', 'ielts']],
+    ],
+
+    // Achievement flip cards (Achievements tab). Texts: ach.<key>.front/back. "fun" = labelled as a fun fact.
+    'achievements' => [
+        ['key' => 'ielts',   'sticker' => 'ielts'],
+        ['key' => 'concert', 'sticker' => 'concert'],
+        ['key' => 'gta',     'sticker' => 'gta', 'fun' => true],
     ],
 
     // Optional public photos: drop the file in and it replaces the illustration automatically.

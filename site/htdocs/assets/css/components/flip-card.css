@@ -20,6 +20,16 @@
 .fact__label { font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; }
 .fact:hover .fact__front { box-shadow: var(--shadow-lg); }
 
+/* Achievement cards with sticker artwork */
+.facts--achievements { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+.fact--art { height: 280px; }
+.fact--art .fact__front { justify-content: space-between; padding: 26px 20px 22px; }
+.fact__art { display: block; width: 62%; max-width: 170px; filter: var(--sticker-outline); transition: transform .45s var(--spring); }
+.fact__art svg { display: block; width: 100%; height: auto; }
+.fact--art:hover .fact__art { transform: rotate(-6deg) scale(1.08); }
+.fact__tag { position: absolute; top: 12px; right: 12px; background: var(--plum); color: #fff; font-size: .75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; transform: rotate(4deg); }
+.fact--art .fact__back { padding: 26px; font-size: 1.2rem; line-height: 1.4; }
+
 @media (prefers-reduced-motion: reduce) {
   .fact[aria-pressed="true"] { transform: none; }
   .fact__back { transform: none; opacity: 0; }

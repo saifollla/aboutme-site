@@ -1,0 +1,38 @@
+/* Component: notebook index tabs (ARIA tabs). Behaviour: js/modules/tabs.js (DD-29) */
+
+.tabs { margin-top: 18px; }
+.tabs__list {
+  display: flex; gap: 6px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; position: relative; z-index: 1;
+}
+.tabs__list::-webkit-scrollbar { display: none; }
+.tabs__tab {
+  display: inline-flex; align-items: center; gap: .45em; flex-shrink: 0; min-height: 48px; padding: 10px 18px 14px;
+  border: 0; border-radius: 18px 18px 0 0; background: var(--soft); color: var(--berry);
+  font: 700 1rem/1 var(--font-head); cursor: pointer; transform: translateY(8px);
+  transition: transform .3s var(--spring), background-color .2s, color .2s; box-shadow: 0 -2px 6px rgba(74, 29, 58, .06);
+}
+.tabs__tab--2 { background: #F1E1F8; color: #6A2C86; }
+.tabs__tab--3 { background: #FFE6DA; color: #8A3A1F; }
+.tabs__tab:hover { transform: translateY(3px); }
+.tabs__tab[aria-selected="true"] { background: #fff; color: var(--plum); transform: translateY(1px); }
+.tabs__tab:focus-visible { outline-offset: -4px; }
+.tabs__tab .icon { color: var(--rose); }
+@media (max-width: 599px) {
+  .tabs__list { gap: 4px; padding: 0 4px; }
+  .tabs__tab { padding: 10px 11px 14px; font-size: .86rem; }
+  .tabs__tab .icon { display: none; }
+}
+
+.tabs__panel {
+  position: relative; background: #fff; border-radius: 4px 24px 24px 24px; padding: 28px clamp(18px, 4vw, 40px) 36px;
+  box-shadow: 0 16px 40px rgba(74, 29, 58, .12), 0 2px 4px rgba(74, 29, 58, .06);
+}
+.tabs__panel + .tabs__panel { margin-top: 24px; } /* no-JS: panels stacked */
+.tabs__panel:focus-visible { outline: 2px dashed rgba(194, 24, 91, .35); outline-offset: 6px; border-radius: 4px 24px 24px 24px; }
+.tabs__panel[hidden] { display: none; }
+.tabs--ready .tabs__panel + .tabs__panel { margin-top: 0; }
+.tabs--ready .tabs__heading { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tabs__heading { font-size: 1.5rem; }
+.tabs--ready .tabs__panel:not([hidden]) { animation: panel-in .35s ease-out; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .tabs__tab { transition: none; } .tabs--ready .tabs__panel:not([hidden]) { animation: none; } }

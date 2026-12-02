@@ -1,6 +1,7 @@
 <?php
 /**
- * Contact form (FR-07, US-05). The owner's email/phone never appear (AC-11).
+ * Contact form on a taped, torn paper note that "pops" on hover / while typing (FR-07, US-05, DD-29).
+ * The owner's email/phone never appear (AC-11).
  * @var array       $errors  field => translation key
  * @var array       $old     previous input after a failed submit
  * @var bool        $sent    show success message
@@ -8,16 +9,25 @@
  */
 $err = static fn (string $f): ?string => isset($errors[$f]) ? t($errors[$f]) : null;
 ?>
-<section id="contact" class="section section--mist reveal no-print">
-  <div class="container narrow">
-    <?= render('components/section_title', ['icon' => 'mail', 'text' => t('contact.title')]) ?>
-    <p class="section__subtitle"><?= te('contact.intro') ?></p>
+<section id="contact" class="section section--contact reveal no-print">
+  <div class="container">
+   <div class="paper-note" data-paper-note>
+    <span class="paper-note__tape" aria-hidden="true"></span>
+    <div class="paper-note__sheet">
+    <p class="paper-note__kicker" aria-hidden="true"><?= te('contact.kicker') ?></p>
+    <h2 class="paper-note__title"><?= te('contact.title') ?></h2>
+    <p class="paper-note__intro"><?= te('contact.intro') ?></p>
+    <ul class="perks">
+      <li><span class="perks__icon"><?= icon('lock') ?></span><?= te('contact.perk1') ?></li>
+      <li><span class="perks__icon perks__icon--lilac"><?= icon('clock') ?></span><?= te('contact.perk2') ?></li>
+      <li><span class="perks__icon perks__icon--peach"><?= icon('heart') ?></span><?= te('contact.perk3') ?></li>
+    </ul>
 
     <?php if ($sent): ?><?= render('components/alert', ['type' => 'success', 'text' => t('contact.sent'), 'focus' => true]) ?><?php endif; ?>
     <?php if ($fail): ?><?= render('components/alert', ['type' => 'error', 'text' => t($fail), 'focus' => true]) ?>
     <?php elseif ($errors): ?><?= render('components/alert', ['type' => 'error', 'text' => t('contact.err.summary'), 'focus' => true]) ?><?php endif; ?>
 
-    <form class="form card" method="post" action="<?= e(url('/contact.php')) ?>" novalidate>
+    <form class="form paper-note__form" method="post" action="<?= e(url('/contact.php')) ?>" novalidate>
       <?= Csrf::field() ?>
       <div class="hp" aria-hidden="true">
         <label for="website">Website</label>
@@ -38,5 +48,7 @@ $err = static fn (string $f): ?string => isset($errors[$f]) ? t($errors[$f]) : n
       <p class="form__notice"><?= icon('lock') ?> <span><?= te('contact.notice') ?> <a href="<?= e(url('/privacy.php')) ?>"><?= te('footer.privacy') ?></a></span></p>
       <button type="submit" class="btn btn--primary btn--send"><?= te('contact.send') ?> <?= icon('heart') ?></button>
     </form>
+    </div>
+   </div>
   </div>
 </section>

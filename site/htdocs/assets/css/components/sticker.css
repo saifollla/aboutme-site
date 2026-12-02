@@ -1,0 +1,66 @@
+/* Component: interactive sticker — die-cut white outline, gentle float, wiggle on hover, pop on click (DD-29).
+   Behaviour: js/modules/stickers.js sets --px/--py (pointer parallax) and .is-popping. */
+
+.sticker-slot { animation: bob 5s ease-in-out infinite; }
+.sticker-slot:nth-child(2n) { animation-duration: 6.5s; animation-delay: -2s; }
+.sticker-slot:nth-child(3n) { animation-duration: 5.8s; animation-delay: -4s; }
+@keyframes bob { 50% { transform: translateY(-7px); } }
+
+.sticker {
+  --w: 140px; --rot: 0deg; --tilt: 0deg; --s: 1; --px: 0px; --py: 0px;
+  position: relative; display: block; width: var(--w); color: inherit; text-decoration: none;
+  transform: translate(var(--px), var(--py)) rotate(calc(var(--rot) + var(--tilt))) scale(var(--s));
+  transition: transform .45s var(--spring);
+  filter: var(--sticker-outline);
+  -webkit-tap-highlight-color: transparent;
+}
+.sticker svg { display: block; width: 100%; height: auto; }
+.sticker:hover, .sticker:focus-visible { --s: 1.12; --tilt: -7deg; z-index: 3; }
+.sticker:active { --s: .94; }
+.sticker:focus-visible { outline: 3px dashed var(--rose); outline-offset: 8px; border-radius: 12px; }
+
+/* Small "→ Achievements" bubble on hover / keyboard focus */
+.sticker::after {
+  content: attr(data-tip); position: absolute; left: 50%; bottom: -6px; transform: translate(-50%, 100%) scale(.85);
+  background: var(--plum); color: #fff; font: 600 .78rem/1 var(--font-body); padding: 7px 11px; border-radius: 999px;
+  white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s, transform .25s var(--spring);
+}
+.sticker:hover::after, .sticker:focus-visible::after { opacity: 1; transform: translate(-50%, 100%) scale(1); }
+
+.sticker.is-popping { animation: sticker-pop .5s var(--spring); }
+@keyframes sticker-pop { 0% { scale: 1; } 30% { scale: .85; } 65% { scale: 1.18; } 100% { scale: 1; } }
+
+/* Sizes & tilts per sticker (phones get ~70%) */
+.sticker--kbtu    { --w: 112px; --rot: -8deg; }
+.sticker--ielts   { --w: 92px;  --rot: 6deg; }
+.sticker--snoopie { --w: 98px;  --rot: -5deg; }
+.sticker--android { --w: 80px;  --rot: 7deg; }
+.sticker--concert { --w: 130px; --rot: -6deg; }
+.sticker--gta     { --w: 112px; --rot: 5deg; }
+.sticker--music   { --w: 100px; --rot: -4deg; }
+@media (min-width: 1024px) {
+  .sticker--kbtu    { --w: 170px; }
+  .sticker--ielts   { --w: 132px; }
+  .sticker--snoopie { --w: 140px; }
+  .sticker--android { --w: 116px; }
+  .sticker--concert { --w: 190px; }
+  .sticker--gta     { --w: 164px; }
+  .sticker--music   { --w: 142px; }
+}
+
+/* Photo sticker (Snoopie) */
+.sticker__photo { display: block; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--soft); }
+.sticker__photo img, .sticker__photo svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sticker__label {
+  position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%) rotate(-4deg);
+  background: var(--rose); color: #fff; font: italic 700 1rem/1 var(--font-script); padding: 6px 12px; border-radius: 10px;
+}
+.sticker--music .sticker-vinyl { width: 100%; }
+.sticker--music .sticker__banner { margin-top: -18%; }
+.sticker:hover .sticker-vinyl, .sticker:focus-visible .sticker-vinyl { animation: spin 2s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker-slot { animation: none; }
+  .sticker { transition: none; }
+  .sticker:hover .sticker-vinyl { animation: none; }
+}

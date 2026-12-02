@@ -52,7 +52,7 @@ require('fs').mkdirSync(OUT, { recursive: true });
       report.push('menu closed by Esc: ' + await page.getAttribute('[data-menu-toggle]', 'aria-expanded'));
 
       // swipe the artist carousel (AC-03)
-      await page.goto(`${BASE}/?lang=en#music`, { waitUntil: 'networkidle' });
+      await page.goto(`${BASE}/?lang=en#interests`, { waitUntil: 'networkidle' });
       const track = await page.$('#music [data-slider-track]');
       await track.evaluate(t => t.scrollBy({ left: t.clientWidth * 0.8, behavior: 'auto' }));
       await page.waitForTimeout(700);
@@ -68,6 +68,10 @@ require('fs').mkdirSync(OUT, { recursive: true });
     const page = await ctx.newPage();
     page.on('pageerror', e => consoleErrors.push('desktop: ' + e.message));
     await page.goto(`${BASE}/?lang=en`, { waitUntil: 'networkidle' });
+    // a sticker opens its tab
+    await page.click('.sticker--music', { force: true }); // stickers float, so they're never 'stable'
+    await page.waitForTimeout(900);
+    report.push('DD-29 sticker → tab: interests visible = ' + await page.$eval('#interests', e => !e.hidden) + ', URL hash = ' + await page.evaluate(() => location.hash));
     await page.focus('#music [data-slider-track]');
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
@@ -95,16 +99,20 @@ require('fs').mkdirSync(OUT, { recursive: true });
     await page.screenshot({ path: `${OUT}/paws-1280.png`, clip: { x: 0, y: 200, width: 1000, height: 300 } });
 
     // flip a fact card
-    await page.$eval('#facts', e => e.scrollIntoView());
-    await page.click('#facts [data-fact]');
+    // keyboard: arrows move between tabs
+    await page.focus('#tab-interests');
+    await page.keyboard.press('ArrowLeft');
+    report.push('DD-29 ← on tabs selects: ' + await page.evaluate(() => document.activeElement.id) + ', achievements visible = ' + await page.$eval('#achievements', e => !e.hidden));
+    await page.click('#achievements [data-fact]');
     await page.waitForTimeout(800);
-    report.push('fact flipped aria-pressed: ' + await page.getAttribute('#facts [data-fact]', 'aria-pressed'));
-    await page.screenshot({ path: `${OUT}/facts-1280.png` });
+    report.push('fact flipped aria-pressed: ' + await page.getAttribute('#achievements [data-fact]', 'aria-pressed'));
+    await page.screenshot({ path: `${OUT}/achievements-1280.png` });
 
-    // education section
-    await page.$eval('#education', e => e.scrollIntoView());
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: `${OUT}/education-1280.png` });
+    // experience tab via menu link
+    await page.click('.main-nav a[data-spy="experience"]');
+    await page.waitForTimeout(900);
+    report.push('menu link opens Experience: ' + await page.$eval('#experience', e => !e.hidden));
+    await page.screenshot({ path: `${OUT}/experience-1280.png` });
 
     // print CV as PDF (DD-26)
     await page.emulateMedia({ media: 'print' });
@@ -172,8 +180,9 @@ require('fs').mkdirSync(OUT, { recursive: true });
     const rp = await rm.newPage();
     await rp.goto(`${BASE}/?lang=en`, { waitUntil: 'networkidle' });
     report.push('reduced motion: hidden reveal sections = ' + await rp.$$eval('.reveal-pending', e => e.length));
-    await rp.click('#facts [data-fact]');
-    report.push('reduced motion: fact back visible after tap = ' + await rp.$eval('#facts [data-fact] .fact__back', e => getComputedStyle(e).opacity));
+    await rp.goto(`${BASE}/?lang=en#achievements`, { waitUntil: 'networkidle' });
+    await rp.click('#achievements [data-fact]');
+    report.push('reduced motion: fact back visible after tap = ' + await rp.$eval('#achievements [data-fact] .fact__back', e => getComputedStyle(e).opacity));
     await rm.close();
     // keyboard: first Tab focuses skip link
     await page.goto(`${BASE}/?lang=en`);

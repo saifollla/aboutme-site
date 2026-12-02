@@ -1,4 +1,4 @@
-/* Component: education timeline with walking paw (DD-24a) + graduation countdown (DD-25) */
+/* Component: vertical timeline (education + work) with walking paw (DD-24a) + graduation countdown (DD-25) */
 
 .timeline { position: relative; padding-left: 44px; margin-top: 24px; }
 .timeline__line { position: absolute; left: 16px; top: 8px; bottom: 8px; width: 4px; background: var(--line); border-radius: 4px; }
@@ -40,11 +40,7 @@
 .countdown__bar::-webkit-progress-value { background: linear-gradient(90deg, var(--candy), var(--rose)); border-radius: 999px; }
 .countdown__bar::-moz-progress-bar { background: linear-gradient(90deg, var(--candy), var(--rose)); border-radius: 999px; }
 
-@media (min-width: 900px) {
-  .timeline { padding-left: 0; padding-top: 52px; }
-  .timeline__line { left: 8px; right: 8px; top: 18px; bottom: auto; width: auto; height: 4px; }
-  .timeline__fill { transform-origin: 0 50%; transform: scaleX(.55); background: linear-gradient(90deg, var(--candy), var(--rose)); }
-  .timeline__paw { left: 0; top: 50%; margin: -15px 0 0 -15px; transform: translateX(var(--paw-x, 0px)) rotate(90deg); }
-  .timeline__list { grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .timeline__dot { left: 24px; top: -44px; }
-}
+/* Chips inside timeline cards (e.g. subjects I tutor) */
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; }
+.chips li { background: var(--soft); color: var(--berry); font-size: .85rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+.timeline__item.is-current .timeline__years::after { content: " ●"; color: #2E9E5B; font-size: .8em; }

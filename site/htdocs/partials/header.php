@@ -45,10 +45,9 @@ $sectionHref = static function (string $id) use ($isHome): string {
     <nav class="main-nav" id="main-nav" aria-label="<?= te('nav.main') ?>" data-nav>
       <ul class="main-nav__list">
         <li><a href="<?= e($sectionHref('about')) ?>" data-spy="about"><?= te('nav.about') ?></a></li>
-        <li><a href="<?= e($sectionHref('education')) ?>" data-spy="education"><?= te('nav.education') ?></a></li>
-        <li><a href="<?= e($sectionHref('music')) ?>" data-spy="music"><?= te('nav.music') ?></a></li>
-        <li><a href="<?= e($sectionHref('snoopie')) ?>" data-spy="snoopie"><?= te('nav.snoopie') ?></a></li>
-        <li><a href="<?= e($sectionHref('facts')) ?>" data-spy="facts"><?= te('nav.facts') ?></a></li>
+        <li><a href="<?= e($sectionHref('experience')) ?>" data-spy="experience"><?= te('nav.experience') ?></a></li>
+        <li><a href="<?= e($sectionHref('achievements')) ?>" data-spy="achievements"><?= te('nav.achievements') ?></a></li>
+        <li><a href="<?= e($sectionHref('interests')) ?>" data-spy="interests"><?= te('nav.interests') ?></a></li>
         <li><a href="<?= e($sectionHref('contact')) ?>" data-spy="contact"><?= te('nav.contact') ?></a></li>
         <?php if ($currentUser): ?>
           <li class="main-nav__private"><a href="<?= e(url('/gallery.php')) ?>"><?= icon('lock') ?> <?= te('nav.gallery') ?></a></li>

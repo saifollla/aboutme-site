@@ -51,12 +51,13 @@ SVG;
 }
 
 /** Vinyl record with a coloured label and a generic music icon in the middle. */
-function vinyl_svg(string $labelColor, string $iconId): string
+function vinyl_svg(string $labelColor, string $iconId, string $class = ''): string
 {
     $c = e($labelColor);
     $i = e($iconId);
+    $cls = e(trim('illus illus--vinyl ' . $class));
     return <<<SVG
-<svg class="illus illus--vinyl" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+<svg class="{$cls}" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
   <circle cx="100" cy="100" r="96" fill="#2E2A32"/>
   <circle cx="100" cy="100" r="84" fill="none" stroke="#4a4450" stroke-width="2"/>
   <circle cx="100" cy="100" r="72" fill="none" stroke="#4a4450" stroke-width="2"/>

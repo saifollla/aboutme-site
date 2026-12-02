@@ -1,4 +1,8 @@
-/* Base: design tokens (DD-01 palette, contrast checked), reset, typography, utilities */
+/* Base: design tokens (DD-01 palette, contrast checked), fonts, reset, typography, utilities */
+
+/* Lora (SIL OFL 1.1) — self-hosted subset with Kazakh + Russian letters (DD-29). See assets/fonts/LICENSE-Lora.txt */
+@font-face { font-family: "Lora"; src: url("../fonts/lora.woff") format("woff"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lora"; src: url("../fonts/lora-italic.woff") format("woff"); font-weight: 400 700; font-style: italic; font-display: swap; }
 
 :root {
   --white: #FFFFFF;
@@ -8,6 +12,9 @@
   --rose: #C2185B;      /* buttons, links (5.87:1 on white) */
   --berry: #AD1457;     /* hover (6.97:1) */
   --ink: #2E2A32;       /* text (14:1) */
+  --plum: #4A1D3A;      /* big headings (12.9:1 on mist) */
+  --lilac: #8E44AD;     /* sticker accent */
+  --peach: #FFD3C2;     /* sticker accent */
   --gray: #6B6470;      /* secondary text, input borders (5.7:1) */
   --line: #F3D3DF;      /* decorative dividers only */
   --error: #B3261E;
@@ -16,8 +23,12 @@
   --shadow: 0 8px 24px rgba(194, 24, 91, .08);
   --shadow-lg: 0 14px 40px rgba(194, 24, 91, .14);
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-head: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: "Lora", Georgia, "Times New Roman", serif;
+  --font-script: "Lora", Georgia, serif; /* used in italic for the handwritten look */
   --header-h: 64px;
+  --tape: repeating-linear-gradient(45deg, rgba(244, 143, 177, .78) 0 7px, rgba(255, 228, 238, .78) 7px 14px);
+  --sticker-outline: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 8px 12px rgba(74, 29, 58, .22));
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
   --ease-out: cubic-bezier(.2, .8, .2, 1);
 }
 
@@ -33,7 +44,7 @@ body {
   overflow-x: hidden;
 }
 img, svg { max-width: 100%; height: auto; }
-h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 .5em; letter-spacing: -.01em; }
+h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; line-height: 1.2; margin: 0 0 .5em; letter-spacing: -.01em; color: var(--plum); }
 p { margin: 0 0 1em; }
 a { color: var(--rose); text-underline-offset: 3px; }
 a:hover { color: var(--berry); }
@@ -69,3 +80,11 @@ button { font: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* Washi tape used on polaroids and cards */
+.tape {
+  position: absolute; top: -14px; left: 50%; width: 110px; height: 30px; transform: translateX(-50%) rotate(-4deg);
+  background: var(--tape); box-shadow: 0 1px 3px rgba(74, 29, 58, .12); z-index: 2; pointer-events: none;
+  clip-path: polygon(2% 10%, 0 50%, 3% 90%, 98% 95%, 100% 55%, 97% 8%);
+}
+.tape--left { left: 16%; transform: translateX(-50%) rotate(-8deg); }

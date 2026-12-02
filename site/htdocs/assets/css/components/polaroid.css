@@ -1,0 +1,16 @@
+/* Component: polaroid photo with washi tape — straightens and lifts on hover (DD-29) */
+
+.polaroid {
+  position: relative; margin: 0; width: min(300px, 72vw); background: #fff; padding: 12px 12px 0;
+  box-shadow: 0 14px 30px rgba(74, 29, 58, .18), 0 2px 4px rgba(74, 29, 58, .08);
+  transform: rotate(-3deg); transition: transform .5s var(--spring), box-shadow .3s;
+}
+.polaroid:hover { transform: rotate(0deg) scale(1.03); box-shadow: 0 22px 44px rgba(74, 29, 58, .24); }
+.polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 640 / 751; object-fit: cover; background: var(--soft); }
+.polaroid figcaption { font: italic 600 1.15rem/1 var(--font-script); color: var(--plum); text-align: center; padding: 14px 0 18px; }
+.polaroid--small { width: min(240px, 66vw); }
+.polaroid--small img { aspect-ratio: 1; }
+.polaroid--right { transform: rotate(4deg); }
+.polaroid--right:hover { transform: rotate(0deg) scale(1.03); }
+@media (min-width: 1024px) { .hero .polaroid { width: 250px; } }
+@media (prefers-reduced-motion: reduce) { .polaroid, .polaroid:hover { transition: none; } }

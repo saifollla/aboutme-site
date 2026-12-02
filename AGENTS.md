@@ -42,17 +42,19 @@ SWE_TSIS/
         ├── index.php                  ← home page: gathers data, renders partials/sections/*
         ├── login.php register.php logout.php gallery.php photo.php contact.php privacy.php 404.php setup.php
         ├── admin/index.php            ← owner-only admin (English only)
-        ├── includes/                  ← bootstrap, helpers, components (render), content (data),
+        ├── includes/                  ← bootstrap, helpers, components (render), content (data), stickers (SVG art),
         │                                Db, I18n, Auth, Csrf, RateLimiter, PhotoProcessor, Countdown,
         │                                illustrations, schema.{mysql,sqlite}.sql
         ├── partials/                  ← header, footer, icons (SVG sprite), error_page
-        │   ├── sections/              ← home sections: hero about education music snoopie facts contact
-        │   └── components/            ← reusable: section_title slider_controls lang_switch alert form_field
-        │                                hero_slide artist_card flip_card timeline_item countdown lightbox
+        │   ├── sections/              ← home: hero (stickers + polaroid) · about (index card) · me (tabs) · contact (paper note)
+        │   │   └── panels/            ← tab panels: experience · achievements · interests
+        │   └── components/            ← reusable: sticker polaroid tabs chips flip_card timeline_item countdown
+        │                                artist_card slider_controls section_title lang_switch alert form_field lightbox
         ├── lang/{kk,ru,en}.json       ← ALL user-facing text
         ├── private_storage/           ← uploaded private photos (never public)
         └── assets/
             ├── css/  base · layout · effects · print + components/*.css + pages/home.css
+            ├── fonts/ lora.woff, lora-italic.woff (SIL OFL, subset incl. Kazakh) + LICENSE-Lora.txt
             ├── js/   main.js (entry, ES module) + modules/*.js (one feature per file)
             └── img/
 ```
@@ -117,6 +119,10 @@ The code is split into **reusable components** (DD-28). Before you write new mar
 | Success/error/info message | `render('components/alert', ['type' => 'error', 'text' => t(…), 'focus' => true])` |
 | A slider | markup `[data-slider]` + `[data-slider-track]` with `li.slide` + `render('components/slider_controls', ['dotLabels' => [...], 'counter' => true])`; JS is automatic |
 | Language links | `render('components/lang_switch', ['short' => true])` |
+| Tabs (ARIA) | `render('components/tabs', ['label' => t(…), 'tabs' => [['id','label','icon','html'], …]])`. Links to `#<id>` open the tab automatically |
+| Sticker that opens a tab | add to `content.php → stickers`, art in `includes/stickers.php`, label key `sticker.<id>` |
+| Photo with tape | `render('components/polaroid', ['src','alt','caption','width','height'])` |
+| Pills | `render('components/chips', ['items' => [...]])` |
 | HTML attributes from an array | `attrs(['maxlength' => 50, 'required' => true])` |
 
 **Other patterns:**
@@ -170,6 +176,7 @@ The code is split into **reusable components** (DD-28). Before you write new mar
 | Detail | Rule |
 |---|---|
 | First name "Aizere" (kk/ru "Айзере") | Public. The name comes from `config.php → owner_name`, so never hard-code it. |
+| Her photo (cropped, no metadata), work as Android developer (no employer named), self-employed tutor (programming, English, math, IELTS), IELTS 7.0, Kanye West concert in Istanbul | Public (owner's choice, 2026-12-02). No dates or employer names were given, so don't invent them. |
 | KBTU / School of IT & Engineering / 2024–2028 / 3rd year | Public |
 | NIS 2018–2024, CS & physics | Public |
 | Snoopie's name | Public. **Snoopie's photos are Private**: login-only, `private_storage/`. At most one public teaser image (`assets/img/snoopie-teaser.webp`) if the owner chooses. |
@@ -228,6 +235,8 @@ The code is split into **reusable components** (DD-28). Before you write new mar
   - Animate only `transform` and `opacity`. Keep UI animations to 150–400 ms.
   - Nothing auto-advances: the hero slider has no autoplay.
   - Pause decorations when they are off-screen. Never hijack scrolling.
+- **Look (DD-29):** notebook-paper background (`.paper`), stickers with a white die-cut outline (`--sticker-outline`), polaroids and cards with washi tape (`.tape`), and a torn paper note for the contact form. Headings use **Lora** (`--font-head`, self-hosted); its italic is the "handwritten" style. Body text uses the system font. Never load fonts from Google.
+- **Public photos:** only `assets/img/me.webp` and `assets/img/snoopie-teaser.webp`. Both are cropped and have their metadata stripped. Other cat photos go to the private gallery through Admin only. The originals in `photos/` contain GPS data and are never published.
 - **Implemented features:**
   - Hero slider (3 slides) and artist carousel share one native **scroll-snap** slider with JS extras: arrows, dots, keyboard, mouse drag.
   - The Spotify player is **click-to-load**, and switching cards closes the player.

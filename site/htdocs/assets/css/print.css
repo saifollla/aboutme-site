@@ -43,3 +43,22 @@ html, body { background: #fff !important; color: #222 !important; font-size: 11p
 .fact__front .fact__label::after { content: ": "; }
 
 a { color: #222 !important; text-decoration: none; }
+
+/* Notebook redesign (DD-29): print the tabs as normal sections, no paper lines, no stickers */
+.paper { background: #fff !important; }
+.tabs__list, .hero, .tape, .paper-note__tape { display: none !important; }
+.tabs__panel[hidden] { display: block !important; }
+.tabs__panel { box-shadow: none !important; padding: 0 !important; margin: 0 0 12pt !important; animation: none !important; }
+.tabs__heading { position: static !important; width: auto !important; height: auto !important; clip: auto !important;
+  font-size: 14pt; color: #C2185B !important; border-bottom: 1px solid #F3D3DF; padding-bottom: 3pt; margin: 0 0 8pt; }
+.section__title--script { display: none !important; }
+.index-card { box-shadow: none !important; transform: none !important; background: none !important; padding: 0 !important; text-align: left !important; }
+.experience { display: block !important; }
+.experience__title { font-size: 12pt; margin: 6pt 0 4pt; }
+.experience__title .icon { display: none; }
+.chips { display: inline !important; }
+.chips li { display: inline; background: none !important; padding: 0 !important; color: #222 !important; font-weight: 400 !important; }
+.chips li + li::before { content: ", "; }
+.fact__art, .fact__tag, .section__subtitle { display: none !important; }
+.fact--art { height: auto !important; }
+.timeline__item.is-current .timeline__years::after { content: ""; }
